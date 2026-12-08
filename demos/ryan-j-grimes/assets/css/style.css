@@ -518,6 +518,33 @@ li{margin:.3em 0}
 .feature-list{list-style:none;padding:0;margin:0 0 1.5em;display:grid;gap:9px}
 .feature-list li{display:flex;gap:11px;align-items:flex-start;margin:0;font-size:1rem}
 .feature-list svg{flex:0 0 auto;margin-top:5px;color:var(--teal)}
+.feature-list .ft{font-weight:700;color:var(--ink);white-space:nowrap}
+.on-dark .feature-list .ft{color:#fff}
+
+/* Product screenshot on a dark section: a light frame so it reads as a
+   real screen rather than a washed-out block. */
+.shot{
+  margin:0;
+  background:#fff;
+  padding:9px;
+  border-radius:16px;
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 1px 2px rgba(0,0,0,.2), 0 28px 56px -22px rgba(0,0,0,.72);
+}
+.shot picture{display:block}
+.shot img{
+  display:block;width:100%;height:auto;
+  border-radius:8px;
+  border:1px solid rgba(7,43,49,.12);
+  box-shadow:none;
+}
+@media (max-width:560px){
+  .shot{padding:6px;border-radius:12px}
+  .shot img{border-radius:6px}
+}
+
+.sl-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.list-foot{margin:22px 0 10px}
 .callout{
   border-left:3px solid var(--orange);
   padding:2px 0 2px 16px;

@@ -4,6 +4,17 @@
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---------- Streamline links ----------
+     One address, set in assets/js/config.js. Every link marked with
+     data-streamline is pointed at it, so the domain changes in one place. */
+  var slBase = (window.SITE_CONFIG || {}).STREAMLINE_BASE;
+  if (slBase) {
+    if (slBase.charAt(slBase.length - 1) !== '/') slBase += '/';
+    document.querySelectorAll('[data-streamline]').forEach(function (a) {
+      a.setAttribute('href', slBase + (a.getAttribute('data-streamline') || ''));
+    });
+  }
+
   /* ---------- Mobile nav ---------- */
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('primary-nav');
