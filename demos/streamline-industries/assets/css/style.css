@@ -78,7 +78,6 @@ p:last-child{margin-bottom:0}
 
 /* grounds */
 .bg-white{background:var(--white)}
-.bg-paper{background:var(--paper)}
 .bg-pale{background:var(--teal-pale-soft)}
 .bg-lav{background:var(--lav)}
 .on-dark{background:var(--purple-ink);color:var(--on-dark-mute)}
@@ -354,7 +353,7 @@ select:focus-visible,[tabindex]:focus-visible{
   background:rgba(82,26,103,.09);color:var(--purple);margin-bottom:16px;
 }
 .card-pale{background:var(--white)}
-.bg-pale .card,.bg-lav .card,.bg-paper .card{background:var(--white)}
+.bg-pale .card,.bg-lav .card{background:var(--white)}
 
 /* split: office / field */
 .split{display:grid;gap:clamp(28px,4vw,40px)}
