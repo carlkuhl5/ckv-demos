@@ -113,21 +113,6 @@ li{margin:.3em 0}
 .lead{font-size:clamp(1.06rem,2.1vw,1.26rem);line-height:1.56;color:var(--body)}
 .on-dark .lead,.lead-light{color:rgba(255,255,255,.84)}
 
-/* ---------- Demo ribbon ---------- */
-.demo-ribbon{
-  background:var(--ink);
-  color:rgba(255,255,255,.72);
-  font-family:var(--font-label);
-  font-size:.7rem;
-  letter-spacing:.14em;
-  text-transform:uppercase;
-  text-align:center;
-  padding:7px 0;
-}
-.demo-ribbon strong{color:var(--teal);font-weight:600}
-.demo-ribbon .sep{opacity:.35;padding:0 .5em}
-@media (max-width:620px){.demo-ribbon .rb-extra{display:none}}
-
 /* ---------- Header ---------- */
 .site-header{
   position:sticky;top:0;z-index:100;
@@ -474,47 +459,7 @@ li{margin:.3em 0}
 .principle h3{font-size:1.05rem;margin-bottom:.35em}
 .principle p{font-size:.94rem;color:var(--body-dim);margin:0}
 
-/* ---------- The app ---------- */
-.app-shot{
-  border-radius:var(--radius-lg);
-  overflow:hidden;
-  border:1px solid rgba(255,255,255,.14);
-  background:#0D1F24;
-  box-shadow:var(--shadow-lg);
-}
-.app-bar{
-  display:flex;align-items:center;gap:7px;
-  padding:11px 14px;background:rgba(255,255,255,.05);
-  border-bottom:1px solid rgba(255,255,255,.1);
-}
-.app-bar i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.22);display:block}
-.app-bar .url{
-  margin-left:8px;font-family:var(--font-label);font-size:.66rem;letter-spacing:.14em;
-  text-transform:uppercase;color:rgba(255,255,255,.42);
-}
-.app-body{padding:20px 18px 22px;display:grid;gap:12px}
-.app-row{display:grid;gap:10px;grid-template-columns:repeat(3,1fr)}
-.app-tile{
-  background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);
-  border-radius:10px;padding:13px 13px 15px;
-}
-.app-tile .k{
-  font-family:var(--font-label);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--teal);display:block;margin-bottom:7px;
-}
-.app-tile .v{
-  font-family:var(--font-label);font-weight:600;font-size:1.3rem;color:#fff;line-height:1;display:block;
-}
-.app-chart{
-  display:flex;align-items:flex-end;gap:5px;height:76px;
-  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);
-  border-radius:10px;padding:12px;
-}
-.app-chart span{flex:1;background:linear-gradient(to top,var(--purple-lt),var(--teal));border-radius:3px 3px 0 0;opacity:.85}
-.app-note{
-  font-family:var(--font-label);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;
-  color:rgba(255,255,255,.38);text-align:center;margin:12px 0 0;
-}
+/* ---------- Streamline section ---------- */
 .feature-list{list-style:none;padding:0;margin:0 0 1.5em;display:grid;gap:9px}
 .feature-list li{display:flex;gap:11px;align-items:flex-start;margin:0;font-size:1rem}
 .feature-list svg{flex:0 0 auto;margin-top:5px;color:var(--teal)}
