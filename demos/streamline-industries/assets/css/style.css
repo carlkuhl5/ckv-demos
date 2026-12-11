@@ -90,7 +90,7 @@ p:last-child{margin-bottom:0}
   display:inline-flex;align-items:center;justify-content:center;gap:.55em;
   min-height:48px;padding:.78em 1.5em;border-radius:10px;border:2px solid transparent;
   font-family:var(--d);font-weight:600;font-size:1rem;letter-spacing:.055em;
-  text-transform:uppercase;text-decoration:none;cursor:pointer;white-space:nowrap;
+  text-transform:uppercase;text-decoration:none;cursor:pointer;
   transition:transform .14s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease,color .18s ease;
 }
 .btn:hover{transform:translateY(-2px)}
@@ -179,6 +179,10 @@ select:focus-visible,[tabindex]:focus-visible{
 .nav-toggle[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .nav-toggle[aria-expanded=true] span:nth-child(2){opacity:0}
 .nav-toggle[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* The header CTA shares a fixed row with the logo and the menu toggle,
+   so it is the one button that must never wrap. Scoped deliberately:
+   a blanket nowrap on .btn pushes long labels out of their column. */
+.nav-cta .btn,.header-cta-mobile{white-space:nowrap}
 .header-cta-mobile{display:none}
 
 @media (max-width:980px){
