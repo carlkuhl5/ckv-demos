@@ -408,7 +408,8 @@ li{margin:.3em 0}
   .split.wide-text{grid-template-columns:1.08fr .92fr}
   .split.flip .split-media{order:-1}
 }
-.split-media img{border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);width:100%}
+.split-media picture{display:block}
+.split-media img{border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);width:100%;height:auto}
 .split-body p:last-child{margin-bottom:1.3em}
 
 /* ---------- Cards ---------- */
