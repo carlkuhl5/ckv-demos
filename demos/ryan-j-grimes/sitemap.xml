@@ -1,32 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- RyanJGrimes.com sitemap.
 
-     The addresses below are the LIVE ones. While the site is served from the
-     demo address they do not resolve, which is fine: robots.txt still blocks
-     crawling and every page carries noindex. Both of those come off at launch,
-     and that is when this file starts doing its job.
-
-     If the domain ever changes, this file, robots.txt and the canonical,
-     og:url, og:image and JSON-LD values in the four pages all change with it.
-     See the list in assets/js/config.js.                                     -->
+     The addresses below are the demo host, because that is where the site
+     actually answers today. They are NOT what keeps it out of Google - the
+     noindex tag on each page is, and this file is unreachable to crawlers
+     at a subpath anyway. At launch every URL here changes in the same
+     one-string find-and-replace described at the top of robots.txt.    -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://ryanjgrimes.com/</loc>
+    <loc>https://ckvmedia.co/demo-ryan-j-grimes/</loc>
     <lastmod>2026-12-11</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://ryanjgrimes.com/about.html</loc>
+    <loc>https://ckvmedia.co/demo-ryan-j-grimes/about.html</loc>
     <lastmod>2026-12-11</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ryanjgrimes.com/book.html</loc>
+    <loc>https://ckvmedia.co/demo-ryan-j-grimes/book.html</loc>
     <lastmod>2026-12-11</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ryanjgrimes.com/videos.html</loc>
+    <loc>https://ckvmedia.co/demo-ryan-j-grimes/videos.html</loc>
     <lastmod>2026-12-11</lastmod>
     <priority>0.8</priority>
   </url>

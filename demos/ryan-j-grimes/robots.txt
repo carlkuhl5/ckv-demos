@@ -1,12 +1,43 @@
 # RyanJGrimes.com
 #
-# AT LAUNCH: delete the Disallow line below and remove the
-# <meta name="robots" content="noindex, nofollow"> tag from index.html,
-# about.html, book.html and videos.html. Until both are done the site
-# stays out of Google, which is what we want while it serves from the
-# demo address.
+# WHAT IS KEEPING THIS SITE OUT OF GOOGLE TODAY
+#
+# The <meta name="robots" content="noindex, nofollow"> tag on each page.
+# NOT this file. Crawlers only read robots.txt from a domain root, and while
+# the site serves from ckvmedia.co/demo-ryan-j-grimes/ this file sits at a
+# subpath, where it is fetched by nobody. The Disallow line below starts
+# doing real work the day the site answers at ryanjgrimes.com and this file
+# lands at the root. Until then the meta tag is the only control, so do not
+# remove it early on the assumption that this file is a second layer.
+#
+#
+# AT LAUNCH, IN THIS ORDER
+#
+# 1. Point ryanjgrimes.com at the site and confirm it serves over HTTPS.
+#    Do this FIRST. Step 2 rewrites every self-referencing URL to that
+#    domain, and step 3 opens the site to crawlers; doing either before the
+#    domain answers leaves a crawlable site whose own canonical is dead.
+#
+# 2. Find-and-replace, across the whole site:
+#        https://ckvmedia.co/demo-ryan-j-grimes/   ->   https://ryanjgrimes.com/
+#    That one string is every absolute self-reference there is: canonical,
+#    og:url and og:image in the four pages, the url/image/@id fields of the
+#    JSON-LD block in index.html, all four <loc> values in sitemap.xml, and
+#    the Sitemap line at the bottom of this file. Nothing else needs editing.
+#    (The Streamline links are a separate address - see assets/js/config.js.)
+#
+# 3. Remove the <meta name="robots" content="noindex, nofollow"> tag from
+#    index.html, about.html, book.html and videos.html. Leave the one in
+#    404.html alone: a 404 page should stay out of the index.
+#
+# 4. Delete the Disallow line below.
+#
+# 5. Submit https://ryanjgrimes.com/sitemap.xml in Search Console.
+#
+# 6. Delete this whole comment block. Everything above it describes the
+#    pre-launch state and stops being true once steps 1-5 are done.
 
 User-agent: *
 Disallow: /
 
-Sitemap: https://ryanjgrimes.com/sitemap.xml
+Sitemap: https://ckvmedia.co/demo-ryan-j-grimes/sitemap.xml
