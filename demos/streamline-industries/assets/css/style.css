@@ -90,7 +90,7 @@ p:last-child{margin-bottom:0}
   display:inline-flex;align-items:center;justify-content:center;gap:.55em;
   min-height:48px;padding:.78em 1.5em;border-radius:10px;border:2px solid transparent;
   font-family:var(--d);font-weight:600;font-size:1rem;letter-spacing:.055em;
-  text-transform:uppercase;text-decoration:none;cursor:pointer;
+  text-transform:uppercase;text-decoration:none;cursor:pointer;white-space:nowrap;
   transition:transform .14s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease,color .18s ease;
 }
 .btn:hover{transform:translateY(-2px)}
@@ -105,7 +105,7 @@ p:last-child{margin-bottom:0}
 .btn-quiet:hover{border-color:var(--purple);color:var(--purple)}
 .btn-ghost{border-color:rgba(255,255,255,.45);color:#fff;background:transparent}
 .btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.12);color:#fff}
-.btn-sm{min-height:42px;padding:.5em 1.05em;font-size:.86rem}
+.btn-sm{min-height:44px;padding:.5em 1.05em;font-size:.86rem}
 .btn-lg{min-height:56px;padding:.9em 1.8em;font-size:1.06rem}
 .btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.6em}
 .btn-row.center{justify-content:center}
@@ -146,7 +146,16 @@ select:focus-visible,[tabindex]:focus-visible{
 .brand{flex:none;display:block;text-decoration:none;padding:8px 0}
 .brand img{height:48px;width:auto}
 @media (max-width:860px){.brand img{height:42px}}
-@media (max-width:420px){.brand img{height:34px}}
+@media (max-width:420px){
+  .brand img{height:34px}
+  /* Logo + CTA + toggle stop fitting on one line around here. The button
+     keeps its 44px tap height; only the horizontal padding and tracking
+     give way, which is what was pushing "Book a call" onto two lines. */
+  .header-cta-mobile .btn,.nav-cta .btn{
+    padding-left:.85em;padding-right:.85em;font-size:.78rem;letter-spacing:.03em;
+  }
+  .header-inner{gap:10px}
+}
 .main-nav{margin-left:auto;display:flex;align-items:center;gap:22px}
 .main-nav>ul{display:flex;align-items:center;gap:2px;list-style:none;margin:0;padding:0}
 .main-nav a{
