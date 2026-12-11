@@ -1,2 +1,12 @@
+# RyanJGrimes.com
+#
+# AT LAUNCH: delete the Disallow line below and remove the
+# <meta name="robots" content="noindex, nofollow"> tag from index.html,
+# about.html, book.html and videos.html. Until both are done the site
+# stays out of Google, which is what we want while it serves from the
+# demo address.
+
 User-agent: *
 Disallow: /
+
+Sitemap: https://ryanjgrimes.com/sitemap.xml
