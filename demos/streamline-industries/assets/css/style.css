@@ -115,9 +115,19 @@ p:last-child{margin-bottom:0}
   text-decoration:underline;text-underline-offset:3px;
 }
 
+/* Keyboard focus ring. This has to stay visible — it is the only thing
+   telling a keyboard user where they are, and WCAG 2.4.7 requires it — but
+   it should hug the control instead of looking bolted on.
+   The old rule forced border-radius:6px onto whatever was focused, which
+   overrode the element's real shape: nav links are 8px, buttons 10px, so
+   the corners visibly changed the moment you tabbed to them, and a 3px ring
+   sat 3px off the edge. Setting no radius here lets the outline follow each
+   element's own corners. 2px at 2px offset still clears SC 2.4.11, which
+   asks for at least a 2px perimeter. :focus-visible means a mouse click
+   never triggers it. */
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 select:focus-visible,[tabindex]:focus-visible{
-  outline:3px solid var(--purple);outline-offset:3px;border-radius:6px;
+  outline:2px solid var(--purple);outline-offset:2px;
 }
 .on-dark a:focus-visible,.on-dark button:focus-visible{outline-color:var(--teal)}
 .skip-link{
