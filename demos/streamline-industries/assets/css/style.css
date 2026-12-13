@@ -91,10 +91,8 @@ p:last-child{margin-bottom:0}
   min-height:48px;padding:.78em 1.5em;border-radius:10px;border:2px solid transparent;
   font-family:var(--d);font-weight:600;font-size:1rem;letter-spacing:.055em;
   text-transform:uppercase;text-decoration:none;cursor:pointer;
-  transition:transform .14s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease,color .18s ease;
+  transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,color .18s ease;
 }
-.btn:hover{transform:translateY(-2px)}
-.btn:active{transform:translateY(0)}
 .btn-orange{background:var(--orange-btn);color:#fff;box-shadow:0 10px 24px -14px rgba(200,62,8,.9)}
 .btn-orange:hover{background:var(--orange-btn-dark);color:#fff}
 .btn-purple{background:var(--purple);color:#fff}
@@ -115,21 +113,54 @@ p:last-child{margin-bottom:0}
   text-decoration:underline;text-underline-offset:3px;
 }
 
-/* Keyboard focus ring. This has to stay visible — it is the only thing
-   telling a keyboard user where they are, and WCAG 2.4.7 requires it — but
-   it should hug the control instead of looking bolted on.
-   The old rule forced border-radius:6px onto whatever was focused, which
-   overrode the element's real shape: nav links are 8px, buttons 10px, so
-   the corners visibly changed the moment you tabbed to them, and a 3px ring
-   sat 3px off the edge. Setting no radius here lets the outline follow each
-   element's own corners. 2px at 2px offset still clears SC 2.4.11, which
-   asks for at least a 2px perimeter. :focus-visible means a mouse click
-   never triggers it. */
-a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
-select:focus-visible,[tabindex]:focus-visible{
-  outline:2px solid var(--purple);outline-offset:2px;
+/* Keyboard focus. A lavender wash with a purple bar under it, so focus
+   reads as part of the page instead of a ring floating around the control.
+   No border-radius is set here on purpose: each element keeps its own
+   corners, which is what made the old ring look bolted on.
+   SC 2.4.11 wants the focused and unfocused states to differ by at least
+   the area of a 2px perimeter; a full background change clears that
+   comfortably, where a bottom bar on its own would not. :focus-visible
+   means a mouse click never triggers any of this. */
+a:not(.btn):focus-visible,[tabindex]:focus-visible{
+  outline:none;
+  background-color:var(--lav);
+  color:var(--purple-ink);
+  box-shadow:inset 0 -3px 0 var(--purple);
 }
-.on-dark a:focus-visible,.on-dark button:focus-visible{outline-color:var(--teal)}
+/* Form fields keep their white ground: a lavender wash behind text you are
+   actively typing hurts readability and reads like a disabled or errored
+   field. They already turn their border purple on focus, but that border is
+   1.5px, which is under the 2px perimeter SC 2.4.11 asks for, so the bar
+   supplies the missing weight. */
+input:focus-visible,textarea:focus-visible,select:focus-visible{
+  outline:none;
+  box-shadow:inset 0 -3px 0 var(--purple);
+}
+/* On dark grounds the lavender wash would put pale grey text on a pale
+   ground, so it goes teal instead.
+   .on-dark is listed for completeness but currently matches nothing — the
+   real dark grounds in the built pages are the footer and the Housecall Pro
+   band. The old focus rule only ever named .on-dark, which is why a purple
+   ring was landing on the dark purple footer at roughly 1.5:1 and nobody
+   saw it. Naming the real containers is the fix. */
+.site-footer a:not(.btn):focus-visible,.site-footer [tabindex]:focus-visible,
+.hcp-band a:not(.btn):focus-visible,.hcp-band [tabindex]:focus-visible,
+.on-dark a:not(.btn):focus-visible,.on-dark [tabindex]:focus-visible{
+  background-color:rgba(1,192,202,.22);
+  color:var(--on-dark);
+  box-shadow:inset 0 -3px 0 var(--teal);
+}
+/* Buttons already carry a fill, so a wash would fight the brand colour.
+   They keep their own background and take the bar inside the bottom edge,
+   in whichever tone actually shows against that fill. */
+.btn:focus-visible,button:focus-visible{outline:none}
+.btn-orange:focus-visible,.btn-purple:focus-visible,.btn-ghost:focus-visible{
+  box-shadow:inset 0 -4px 0 rgba(255,255,255,.92);
+}
+.btn-outline:focus-visible,.btn-quiet:focus-visible{
+  box-shadow:inset 0 -4px 0 var(--purple);
+}
+.nav-toggle:focus-visible{box-shadow:inset 0 -4px 0 var(--purple)}
 .skip-link{
   position:absolute;left:12px;top:-60px;z-index:200;background:var(--orange-btn);
   color:#fff;padding:.7em 1.2em;border-radius:0 0 10px 10px;text-decoration:none;
@@ -711,5 +742,4 @@ select:focus-visible,[tabindex]:focus-visible{
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
-  .btn:hover{transform:none}
 }
