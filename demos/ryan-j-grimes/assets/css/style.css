@@ -673,9 +673,11 @@ li{margin:.3em 0}
 }
 .booking-frame iframe{width:100%;min-height:600px;border:0;display:block}
 .booking-frame.is-live{padding:0;background:none;min-height:0;display:block}
-/* Google's scheduler goes single-column below ~560px of iframe width and
-   needs ~1000px of height there. That happens on phones AND in the desktop
-   sidebar (504px); only the tablet band is wide enough for two columns. */
+/* Google's scheduler goes single-column somewhere between 583px and 658px
+   of IFRAME width (not viewport) and needs ~1000px of height there.
+   Measured: 333px one column, 583px one column, 658px two columns.
+   So phones need it AND so does the desktop sidebar, which caps near
+   583px once the container hits --maxw. Only tablets fit two columns. */
 @media (max-width:659px){.booking-frame.is-live iframe{min-height:1000px}}
 @media (min-width:900px){.booking-frame.is-live iframe{min-height:1000px}}
 .booking-alt{margin-top:14px;text-align:center;font-size:.9rem;color:var(--body-dim)}
