@@ -689,6 +689,21 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{
   border:2px dashed #C9C0D4;border-radius:var(--r-lg);background:var(--lav);
   padding:clamp(28px,4vw,48px);text-align:center;
 }
+/* Once the real schedule is embedded the dashed frame would be telling the
+   visitor that a working calendar is a placeholder, and the lavender ground
+   fights Google's white panel. The live slot drops both and most of the
+   padding, and just holds the iframe. */
+.embed-slot.is-live{
+  border:1px solid var(--line);background:var(--white);
+  padding:clamp(10px,1.6vw,20px);
+}
+/* 850px clears the whole widget on a wide screen, where Google puts the
+   month beside the time slots: measured against the real schedule, whose
+   longest day runs ten slots from 10:00am to 2:30pm. Narrower than that it
+   stacks them and runs longer than any sensible fixed height, so it scrolls
+   inside the frame, which is how Google builds it. */
+.embed-slot.is-live iframe{display:block;width:100%;border:0;min-height:850px}
+@media (max-width:860px){.embed-slot.is-live iframe{min-height:900px}}
 .embed-slot .cal{
   max-width:420px;margin:0 auto 22px;background:#fff;border:1px solid var(--line);
   border-radius:var(--r);padding:20px;box-shadow:var(--shadow);text-align:left;
