@@ -672,6 +672,8 @@ li{margin:.3em 0}
   padding:40px 24px;text-align:center;
 }
 .booking-frame iframe{width:100%;min-height:600px;border:0;display:block}
+.booking-frame.is-live{padding:0;background:none;min-height:0;display:block}
+.booking-alt{margin-top:14px;text-align:center;font-size:.9rem;color:var(--body-dim)}
 .booking-ph{max-width:420px}
 .booking-ph .cal-ico{
   width:62px;height:62px;border-radius:14px;margin:0 auto 18px;
