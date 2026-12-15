@@ -697,13 +697,25 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{
   border:1px solid var(--line);background:var(--white);
   padding:clamp(10px,1.6vw,20px);
 }
-/* 850px clears the whole widget on a wide screen, where Google puts the
-   month beside the time slots: measured against the real schedule, whose
-   longest day runs ten slots from 10:00am to 2:30pm. Narrower than that it
-   stacks them and runs longer than any sensible fixed height, so it scrolls
-   inside the frame, which is how Google builds it. */
+/* Both heights were measured against the real schedule, on the longest day
+   it offers: ten slots, 10:00am to 2:30pm.
+
+   Google switches the widget's own layout at about 600px of FRAME width,
+   which on this page is roughly a 680px viewport. Above that it sets the
+   month beside the slots and needs 850px. Below it stacks them and needs
+   about 1400px.
+
+   The breakpoint is 700px rather than the ~664px where the layout actually
+   flips, and the heights are rounded up, both on purpose. Too tall only
+   leaves white space inside a white card. Too short makes the frame scroll
+   internally, and on a phone that is a scroll trap: the visitor swipes to
+   carry on down the page and scrolls the calendar instead, with no way to
+   tell why the page has stuck. So the mobile rule is set wide enough that
+   no touch device can land in the stacked-and-scrolling case. A desktop
+   window between 664 and 700px wide pays for that in white space, and is
+   the only thing that does. */
 .embed-slot.is-live iframe{display:block;width:100%;border:0;min-height:850px}
-@media (max-width:860px){.embed-slot.is-live iframe{min-height:900px}}
+@media (max-width:700px){.embed-slot.is-live iframe{min-height:1450px}}
 .embed-slot .cal{
   max-width:420px;margin:0 auto 22px;background:#fff;border:1px solid var(--line);
   border-radius:var(--r);padding:20px;box-shadow:var(--shadow);text-align:left;
