@@ -20,6 +20,21 @@
    checklist for it. Short version: every absolute self-reference is currently
    the demo host, and launch is one find-and-replace of that one string.    */
 
+/* FORM_ENDPOINT — where the Videos page sign-up is POSTed.
+
+   Empty string = demo mode. The form still validates and still shows the
+   thank-you panel, but nothing leaves the browser, and the two "not connected
+   yet" notes stay visible. Fill this in and those notes remove themselves.
+
+   The endpoint receives JSON: { name, email, phone, source, submittedAt }.
+   It has two jobs: email the sheet link to whoever signed up, and email the
+   details to Ryan. Nothing is stored on this site either way.
+
+   Keep it on ckvmedia.co while the site lives at /demo-ryan-j-grimes/ and the
+   request stays same-origin. Once the site moves to its own domain the
+   endpoint has to send CORS headers for that domain.                       */
+
 window.SITE_CONFIG = {
-  STREAMLINE_BASE: "https://ckvmedia.co/demo-streamline-industries/"
+  STREAMLINE_BASE: "https://ckvmedia.co/demo-streamline-industries/",
+  FORM_ENDPOINT: ""
 };

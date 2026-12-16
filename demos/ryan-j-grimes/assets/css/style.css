@@ -632,6 +632,9 @@ li{margin:.3em 0}
   font-size:.84rem;color:#B22E0B;min-height:0;display:none;
 }
 .field .err.show{display:block}
+.form-status{font-size:.9rem;color:#B22E0B;background:#FFF6F3;border:1px solid rgba(199,52,13,.3);border-radius:var(--radius);padding:11px 14px;margin:18px 0 0;display:none}
+.form-status.show{display:block}
+.btn[disabled]{opacity:.65;cursor:not-allowed}
 .form-note{font-size:.86rem;color:var(--body-dim);margin:16px 0 0;line-height:1.5}
 .form-actions{margin-top:22px}
 .hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}

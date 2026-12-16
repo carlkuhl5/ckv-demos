@@ -116,7 +116,7 @@
     });
   }
 
-  /* ---------- Video sign-up form (demo: nothing is sent) ---------- */
+  /* ---------- Video sign-up form ---------- */
   var form = document.getElementById('video-form');
   if (form) {
     var live = document.querySelector('.form-live');
@@ -153,6 +153,35 @@
       });
     });
 
+    var cfg = window.SITE_CONFIG || {};
+    var endpoint = (cfg.FORM_ENDPOINT || '').trim();
+    var status = document.getElementById('form-status');
+    var submitBtn = form.querySelector('button[type="submit"]');
+
+    // Connected? Then the two "not connected yet" notes are no longer true.
+    if (endpoint) {
+      ['form-demo-note', 'thanks-demo-note'].forEach(function (id) {
+        var n = document.getElementById(id);
+        if (n && n.parentNode) n.parentNode.removeChild(n);
+      });
+    }
+
+    var setStatus = function (message) {
+      if (!status) return;
+      status.textContent = message || '';
+      status.classList.toggle('show', !!message);
+    };
+
+    var showThanks = function () {
+      if (live) live.setAttribute('data-hidden', 'true');
+      if (thanks) {
+        thanks.classList.add('show');
+        thanks.setAttribute('tabindex', '-1');
+        thanks.focus({ preventScroll: true });
+        thanks.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+      }
+    };
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (form.querySelector('.hp input') && form.querySelector('.hp input').value) return;
@@ -164,14 +193,39 @@
       });
       if (!ok) { if (firstBad) firstBad.focus(); return; }
 
-      // Demo only: nothing is sent, stored or emailed.
-      if (live) live.setAttribute('data-hidden', 'true');
-      if (thanks) {
-        thanks.classList.add('show');
-        thanks.setAttribute('tabindex', '-1');
-        thanks.focus({ preventScroll: true });
-        thanks.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
-      }
+      setStatus('');
+
+      // No endpoint configured: validate and show the panel, send nothing.
+      if (!endpoint || typeof window.fetch !== 'function') { showThanks(); return; }
+
+      var restore = submitBtn ? submitBtn.innerHTML : '';
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.innerHTML = 'Sending…'; }
+
+      var controller = ('AbortController' in window) ? new AbortController() : null;
+      var timer = setTimeout(function () { if (controller) controller.abort(); }, 15000);
+
+      var payload = {
+        name: form.querySelector('#f-name').value.trim(),
+        email: form.querySelector('#f-email').value.trim(),
+        phone: form.querySelector('#f-phone').value.trim(),
+        source: window.location.href,
+        submittedAt: new Date().toISOString()
+      };
+
+      fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: controller ? controller.signal : undefined
+      }).then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        clearTimeout(timer);
+        showThanks();
+      }).catch(function () {
+        clearTimeout(timer);
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = restore; }
+        setStatus("That didn't go through. Give it another try — or book a call and Ryan will send the link over himself.");
+      });
     });
   }
 
