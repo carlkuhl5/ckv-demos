@@ -414,6 +414,8 @@ li{margin:.3em 0}
 
 /* ---------- Cards ---------- */
 .cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+/* one resource left, so the grid shouldn't stretch it the full 1180px */
+.cards.cards-one{max-width:560px}
 .card{
   background:var(--white);
   border:1px solid var(--line);
