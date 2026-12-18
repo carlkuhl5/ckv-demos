@@ -386,6 +386,12 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{
 .grid{display:grid;gap:22px}
 .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 .g3{grid-template-columns:repeat(auto-fit,minmax(272px,1fr))}
+/* auto-fit collapses the tracks it cannot fill, so a grid holding one card
+   stretches it across the whole container. On a coach card that is doubly
+   bad: the photo frame is aspect-ratio 4/5, so a 984px card gives a 1227px
+   tall monogram. Cap a lone card at the width it would have had in a full
+   row and centre it. */
+.g3.is-single{grid-template-columns:minmax(0,340px);justify-content:center}
 .card{
   background:var(--white);border:1px solid var(--line);border-radius:var(--r);
   padding:26px;box-shadow:var(--shadow);
@@ -499,6 +505,11 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{
    headshot, not left over from something deleted. Remove it only if the
    photo branch in coach_cards() goes too. display:contents keeps the <img>
    itself as the grid child, so the frame sizing still applies. */
+/* No headshot yet, so the frame holds two letters. At 4:5 that is a tall
+   empty block; this keeps the monogram a band across the top of the card,
+   which reads as a deliberate avatar rather than a missing picture. The
+   rule stops applying the moment a photo is set. */
+.coach-photo.is-mono{aspect-ratio:5/2}
 .coach-photo picture{display:contents}
 .coach-img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block}
 .coach-photo .ph{font-family:var(--d);font-size:3.2rem;letter-spacing:.06em;color:#8D6B9B}
