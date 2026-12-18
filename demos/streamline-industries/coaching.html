@@ -129,7 +129,97 @@
 <h3>Built a contracting company?</h3>
 <p>We look for operators with real results in the trade: a licence or certification behind you, figures you can point at &mdash; revenue, margin, conversion, retention &mdash; and the areas you would actually coach in. Ryan reads every application himself.</p>
 <div class="btn-row" style="justify-content:center">
-<a class="btn btn-purple" href="mailto:Ryan@streamyindustries.com?subject=Coach%20application">Apply to be a coach <svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+<a class="btn btn-purple" href="#apply">Apply to be a coach <svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section bg-pale" id="apply">
+<div class="container" style="max-width:880px">
+<div class="form-card">
+<div class="form-body">
+<form id="apply-form" data-form novalidate>
+
+<fieldset class="fset">
+<legend>Contact</legend>
+<div class="form-row">
+<div class="field"><label for="a-name">Full name <span class="req" aria-hidden="true">*</span></label><input type="text" id="a-name" name="name" autocomplete="name" required aria-describedby="e-a-name"><span class="msg" id="e-a-name" role="alert"></span></div>
+<div class="field"><label for="a-email">Email <span class="req" aria-hidden="true">*</span></label><input type="email" id="a-email" name="email" autocomplete="email" required aria-describedby="e-a-email"><span class="msg" id="e-a-email" role="alert"></span></div>
+</div>
+<div class="form-row">
+<div class="field"><label for="a-phone">Phone <span class="req" aria-hidden="true">*</span></label><input type="tel" id="a-phone" name="phone" autocomplete="tel" required aria-describedby="e-a-phone"><span class="msg" id="e-a-phone" role="alert"></span></div>
+<div class="field"><label for="a-city">City and state</label><input type="text" id="a-city" name="city" autocomplete="address-level2" aria-describedby="e-a-city"><span class="msg" id="e-a-city" role="alert"></span></div>
+</div>
+<div class="form-row">
+<div class="field"><label for="a-linkedin">LinkedIn profile</label><input type="url" id="a-linkedin" name="linkedin" aria-describedby="e-a-linkedin" placeholder="https://"><span class="msg" id="e-a-linkedin" role="alert"></span></div>
+<div class="field"><label for="a-website">Company website</label><input type="url" id="a-website" name="company_website" aria-describedby="e-a-website" placeholder="https://"><span class="msg" id="e-a-website" role="alert"></span></div>
+</div>
+</fieldset>
+
+<fieldset class="fset">
+<legend>Professional experience</legend>
+<div class="form-row">
+<div class="field"><label for="a-years">Years in the HVAC industry <span class="req" aria-hidden="true">*</span></label><input type="text" id="a-years" name="years" required aria-describedby="e-a-years"><span class="msg" id="e-a-years" role="alert"></span></div>
+<div class="field"><label for="a-current">Current company and position <span class="req" aria-hidden="true">*</span></label><input type="text" id="a-current" name="current" required aria-describedby="e-a-current"><span class="msg" id="e-a-current" role="alert"></span></div>
+</div>
+<div class="field"><label for="a-previous">Previous companies and positions</label><textarea id="a-previous" name="previous" aria-describedby="e-a-previous"></textarea><span class="msg" id="e-a-previous" role="alert"></span></div>
+<div class="field"><label for="a-ownership">Business ownership, management and leadership experience <span class="req" aria-hidden="true">*</span></label><textarea id="a-ownership" name="ownership" required aria-describedby="e-a-ownership"></textarea><span class="msg" id="e-a-ownership" role="alert"></span></div>
+<div class="form-row">
+<div class="field"><label for="a-headcount">Number of employees or technicians managed</label><input type="text" id="a-headcount" name="headcount" aria-describedby="e-a-headcount"><span class="msg" id="e-a-headcount" role="alert"></span></div>
+<div class="field"><label for="a-mentorship">Previous coaching, consulting or mentorship experience</label><input type="text" id="a-mentorship" name="mentorship" aria-describedby="e-a-mentorship"><span class="msg" id="e-a-mentorship" role="alert"></span></div>
+</div>
+<div class="field" data-group="market"><p class="glabel" style="font-weight:600;font-size:.93rem;color:var(--ink);margin:0 0 .5em">Residential, commercial or both</p><div class="checkset two"><label class="chk"><input type="checkbox" name="market" value="Residential"><span>Residential</span></label><label class="chk"><input type="checkbox" name="market" value="Commercial"><span>Commercial</span></label></div><span class="msg" role="alert"></span></div>
+</fieldset>
+
+<fieldset class="fset">
+<legend>Licenses and certifications</legend>
+<p class="fhint">Tick the ones you hold. We ask for copies later, only for the specialty you'd coach in.</p>
+<div class="field" data-group="certs"><p class="glabel" style="font-weight:600;font-size:.93rem;color:var(--ink);margin:0 0 .5em">Credentials held</p><div class="checkset two"><label class="chk"><input type="checkbox" name="certs" value="State Master HVAC/HVACR license"><span>State Master HVAC/HVACR license</span></label><label class="chk"><input type="checkbox" name="certs" value="Journeyman HVAC license"><span>Journeyman HVAC license</span></label><label class="chk"><input type="checkbox" name="certs" value="EPA 608 Universal certification"><span>EPA 608 Universal certification</span></label><label class="chk"><input type="checkbox" name="certs" value="NATE certification"><span>NATE certification</span></label><label class="chk"><input type="checkbox" name="certs" value="HVAC Excellence certification"><span>HVAC Excellence certification</span></label><label class="chk"><input type="checkbox" name="certs" value="OSHA 10 or OSHA 30"><span>OSHA 10 or OSHA 30</span></label><label class="chk"><input type="checkbox" name="certs" value="ACCA Manual J, S and D training"><span>ACCA Manual J, S and D training</span></label><label class="chk"><input type="checkbox" name="certs" value="BPI certification"><span>BPI certification</span></label><label class="chk"><input type="checkbox" name="certs" value="Manufacturer certifications"><span>Manufacturer certifications</span></label><label class="chk"><input type="checkbox" name="certs" value="ICF coaching credential"><span>ICF coaching credential</span></label><label class="chk"><input type="checkbox" name="certs" value="Business or management degree"><span>Business or management degree</span></label></div><span class="msg" role="alert"></span></div>
+<div class="field"><label for="a-cert-other">Other credentials</label><input type="text" id="a-cert-other" name="cert_other" aria-describedby="e-a-cert-other"><span class="msg" id="e-a-cert-other" role="alert"></span></div>
+</fieldset>
+
+<fieldset class="fset">
+<legend>Proven business performance</legend>
+<p class="fhint">Optional, and short answers are fine. Don't attach financial statements here &mdash; we request documentation after a first review.</p>
+<div class="form-row"><div class="field"><label for="perf-revenue">Annual revenue of businesses owned or managed</label><input type="text" id="perf-revenue" name="perf-revenue" aria-describedby="e-perf-revenue"><span class="msg" id="e-perf-revenue" role="alert"></span></div><div class="field"><label for="perf-growth">Revenue growth</label><input type="text" id="perf-growth" name="perf-growth" aria-describedby="e-perf-growth"><span class="msg" id="e-perf-growth" role="alert"></span></div><div class="field"><label for="perf-margin">Net profit margin</label><input type="text" id="perf-margin" name="perf-margin" aria-describedby="e-perf-margin"><span class="msg" id="e-perf-margin" role="alert"></span></div><div class="field"><label for="perf-ticket">Average ticket</label><input type="text" id="perf-ticket" name="perf-ticket" aria-describedby="e-perf-ticket"><span class="msg" id="e-perf-ticket" role="alert"></span></div><div class="field"><label for="perf-conversion">Conversion rate</label><input type="text" id="perf-conversion" name="perf-conversion" aria-describedby="e-perf-conversion"><span class="msg" id="e-perf-conversion" role="alert"></span></div><div class="field"><label for="perf-booking">Booking rate</label><input type="text" id="perf-booking" name="perf-booking" aria-describedby="e-perf-booking"><span class="msg" id="e-perf-booking" role="alert"></span></div><div class="field"><label for="perf-retention">Employee retention</label><input type="text" id="perf-retention" name="perf-retention" aria-describedby="e-perf-retention"><span class="msg" id="e-perf-retention" role="alert"></span></div><div class="field"><label for="perf-business">Business growth</label><input type="text" id="perf-business" name="perf-business" aria-describedby="e-perf-business"><span class="msg" id="e-perf-business" role="alert"></span></div><div class="field"><label for="perf-coaching">Coaching results</label><input type="text" id="perf-coaching" name="perf-coaching" aria-describedby="e-perf-coaching"><span class="msg" id="e-perf-coaching" role="alert"></span></div></div>
+</fieldset>
+
+<fieldset class="fset">
+<legend>Coaching specialties</legend>
+<div class="field" data-required-group="1" data-group="specialties"><p class="glabel" style="font-weight:600;font-size:.93rem;color:var(--ink);margin:0 0 .5em">Areas where you have demonstrated expertise <span class="req" aria-hidden="true">*</span></p><p class="fhint">Pick at least one.</p><div class="checkset two"><label class="chk"><input type="checkbox" name="specialties" value="Business ownership &amp; growth"><span>Business ownership &amp; growth</span></label><label class="chk"><input type="checkbox" name="specialties" value="Financial management &amp; profitability"><span>Financial management &amp; profitability</span></label><label class="chk"><input type="checkbox" name="specialties" value="Leadership &amp; team development"><span>Leadership &amp; team development</span></label><label class="chk"><input type="checkbox" name="specialties" value="Sales &amp; conversion"><span>Sales &amp; conversion</span></label><label class="chk"><input type="checkbox" name="specialties" value="Service department management"><span>Service department management</span></label><label class="chk"><input type="checkbox" name="specialties" value="Install department management"><span>Install department management</span></label><label class="chk"><input type="checkbox" name="specialties" value="Technical HVAC training"><span>Technical HVAC training</span></label><label class="chk"><input type="checkbox" name="specialties" value="Dispatch &amp; call center operations"><span>Dispatch &amp; call center operations</span></label><label class="chk"><input type="checkbox" name="specialties" value="Marketing &amp; lead generation"><span>Marketing &amp; lead generation</span></label><label class="chk"><input type="checkbox" name="specialties" value="Recruiting &amp; employee retention"><span>Recruiting &amp; employee retention</span></label><label class="chk"><input type="checkbox" name="specialties" value="Pricing &amp; pricebook development"><span>Pricing &amp; pricebook development</span></label><label class="chk"><input type="checkbox" name="specialties" value="Technology &amp; CRM implementation"><span>Technology &amp; CRM implementation</span></label><label class="chk"><input type="checkbox" name="specialties" value="Business processes &amp; SOP development"><span>Business processes &amp; SOP development</span></label><label class="chk"><input type="checkbox" name="specialties" value="Customer experience"><span>Customer experience</span></label><label class="chk"><input type="checkbox" name="specialties" value="Maintenance membership programs"><span>Maintenance membership programs</span></label></div><span class="msg" role="alert"></span></div>
+</fieldset>
+
+<fieldset class="fset">
+<legend>Questions</legend>
+<div class="field"><label for="q1">What is your greatest professional accomplishment in the HVAC industry? <span class="req" aria-hidden="true">*</span></label><textarea id="q1" name="q1" required aria-describedby="e-q1"></textarea><span class="msg" id="e-q1" role="alert"></span></div><div class="field"><label for="q2">What measurable improvements have you made within a business? <span class="req" aria-hidden="true">*</span></label><textarea id="q2" name="q2" required aria-describedby="e-q2"></textarea><span class="msg" id="e-q2" role="alert"></span></div><div class="field"><label for="q3">Describe a significant business mistake you have made and what you learned from it. <span class="req" aria-hidden="true">*</span></label><textarea id="q3" name="q3" required aria-describedby="e-q3"></textarea><span class="msg" id="e-q3" role="alert"></span></div><div class="field"><label for="q4">What is your coaching philosophy? <span class="req" aria-hidden="true">*</span></label><textarea id="q4" name="q4" required aria-describedby="e-q4"></textarea><span class="msg" id="e-q4" role="alert"></span></div><div class="field"><label for="q5">How do you hold business owners accountable? <span class="req" aria-hidden="true">*</span></label><textarea id="q5" name="q5" required aria-describedby="e-q5"></textarea><span class="msg" id="e-q5" role="alert"></span></div><div class="field"><label for="q6">How do you adapt your coaching to businesses of different sizes? <span class="req" aria-hidden="true">*</span></label><textarea id="q6" name="q6" required aria-describedby="e-q6"></textarea><span class="msg" id="e-q6" role="alert"></span></div><div class="field"><label for="q7">What areas of the HVAC industry do you not consider yourself qualified to coach in? <span class="req" aria-hidden="true">*</span></label><textarea id="q7" name="q7" required aria-describedby="e-q7"></textarea><span class="msg" id="e-q7" role="alert"></span></div><div class="field"><label for="q8">Why do you want to become a Streamline Industries coach? <span class="req" aria-hidden="true">*</span></label><textarea id="q8" name="q8" required aria-describedby="e-q8"></textarea><span class="msg" id="e-q8" role="alert"></span></div>
+</fieldset>
+
+<fieldset class="fset">
+<legend>Resume or professional bio</legend>
+<p class="fhint">Optional. PDF or DOC. Nothing else &mdash; no references, financials or sample materials at this stage.</p>
+<div class="field">
+<label for="a-resume">Upload a file</label>
+<input type="file" id="a-resume" name="resume" accept=".pdf,.doc,.docx">
+<span class="msg" id="e-a-resume" role="alert"></span>
+</div>
+</fieldset>
+
+<div class="field" data-required-check="1">
+<label class="chk"><input type="checkbox" id="a-ack" name="ack" value="yes" required><span>I understand Streamline will ask for supporting documents, at least three professional references, an interview and a demonstration coaching session before any approval. <span class="req" aria-hidden="true">*</span></span></label>
+<span class="msg" role="alert"></span>
+</div>
+
+<div class="hp" aria-hidden="true"><label for="a-hp">Leave this empty</label><input type="text" id="a-hp" name="website" tabindex="-1" autocomplete="off"></div>
+<button class="btn btn-orange btn-lg" type="submit" style="width:100%">Send my application <svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+<p class="form-note">This application is emailed to Ryan.</p>
+</form>
+</div>
+<div class="thanks">
+<div class="tick"><svg class="ic" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg></div>
+<h3>Thanks &mdash; your application is on its way to Ryan.</h3>
+<p>He reads it himself and comes back to you.</p>
+<div class="btn-row center"><a class="btn btn-outline btn-sm" href="book.html">Book a call with Ryan</a></div>
 </div>
 </div>
 </div>
@@ -203,7 +293,7 @@
 </div>
 <div class="thanks">
 <div class="tick"><svg class="ic" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg></div>
-<h3>Thanks &mdash; you'd be on the list.</h3>
+<h3>Thanks &mdash; you're on the list.</h3>
 <p>We email you the moment a spot opens.</p>
 </div>
 </section>
