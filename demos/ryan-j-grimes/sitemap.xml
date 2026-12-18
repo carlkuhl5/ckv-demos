@@ -8,22 +8,22 @@
      one-string find-and-replace described at the top of robots.txt.    -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://ckvmedia.co/demo-ryan-j-grimes/</loc>
+    <loc>https://ryanjgrimes.com/</loc>
     <lastmod>2026-12-11</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://ckvmedia.co/demo-ryan-j-grimes/about.html</loc>
+    <loc>https://ryanjgrimes.com/about.html</loc>
     <lastmod>2026-12-11</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ckvmedia.co/demo-ryan-j-grimes/book.html</loc>
+    <loc>https://ryanjgrimes.com/book.html</loc>
     <lastmod>2026-12-11</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ckvmedia.co/demo-ryan-j-grimes/videos.html</loc>
+    <loc>https://ryanjgrimes.com/videos.html</loc>
     <lastmod>2026-12-11</lastmod>
     <priority>0.8</priority>
   </url>
