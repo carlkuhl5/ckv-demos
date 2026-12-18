@@ -14,7 +14,13 @@
 <meta property="og:site_name" content="Ryan J. Grimes">
 <meta property="og:title" content="Book a call with Ryan J. Grimes">
 <meta property="og:description" content="Thirty minutes, Tuesdays and Thursdays. Tell him where you are and he'll tell you what he'd do.">
-<meta property="og:image" content="https://ryanjgrimes.com/assets/img/family-1400.jpg">
+<!-- og:image stays on the demo host until DNS moves: link unfurlers ignore
+     noindex, and ryanjgrimes.com does not answer on 443 at all yet, so a
+     preview card would come up with no image. Swap it with step 3 of the
+     robots.txt checklist, NOT before. canonical and og:url below are the
+     real domain on purpose - only crawlers read those, and noindex stops
+     them. -->
+<meta property="og:image" content="https://ckvmedia.co/demo-ryan-j-grimes/assets/img/family-1400.jpg">
 <meta property="og:url" content="https://ryanjgrimes.com/book.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">

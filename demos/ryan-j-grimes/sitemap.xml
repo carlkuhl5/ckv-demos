@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- RyanJGrimes.com sitemap.
 
-     The addresses below are the demo host, because that is where the site
-     actually answers today. They are NOT what keeps it out of Google - the
-     noindex tag on each page is, and this file is unreachable to crawlers
-     at a subpath anyway. At launch every URL here changes in the same
-     one-string find-and-replace described at the top of robots.txt.    -->
+     The addresses below are the real domain, which is where the site is
+     meant to answer - not where it answers today. Nothing here needs
+     editing at launch; it is already written for the launched site.
+
+     This file is not what keeps the site out of Google. The noindex tag
+     on each page is, and at a subpath of another domain this file is
+     unreachable to crawlers anyway. See robots.txt for the full
+     checklist, and submit this file only once step 1 of it is done. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://ryanjgrimes.com/</loc>

@@ -3,9 +3,26 @@
 # STILL TO DO BEFORE THIS SITE CAN BE FOUND
 #
 # 1. Point ryanjgrimes.com at the site and confirm it serves over HTTPS.
-#    It currently resolves to GoDaddy parking, not to this site.
+#    It currently resolves to GoDaddy parking, and does not answer on 443
+#    at all - not a bad certificate, no TLS connection whatsoever.
 #
-# 2. Then remove <meta name="robots" content="noindex, nofollow"> from
+# 2. Add the new address to DEMO_SIGNUP_ORIGINS in the client portal:
+#        DEMO_SIGNUP_ORIGINS=https://ryanjgrimes.com,https://www.ryanjgrimes.com
+#    The video sign-up form posts to ckvmedia.co/api/demo-signup/..., which
+#    is same-origin while the site serves from a subpath of ckvmedia.co and
+#    needs no setting at all. The day the site answers at its own domain the
+#    post becomes cross-origin, and that endpoint allows only origins named
+#    in this setting - it fails closed. Miss this step and every submission
+#    is blocked by the browser while the page looks completely normal.
+#
+# 3. Swap og:image on all four pages from
+#        https://ckvmedia.co/demo-ryan-j-grimes/assets/img/family-1400.jpg
+#    to the same path on ryanjgrimes.com. It is the one absolute URL still
+#    pointing at the demo host, and deliberately so: link unfurlers fetch
+#    og:image regardless of noindex, so it has to name a host that actually
+#    answers. Every other self-reference already names the real domain.
+#
+# 4. Then remove <meta name="robots" content="noindex, nofollow"> from
 #    index.html, about.html, book.html and videos.html. Leave 404.html's
 #    alone - a 404 page should stay out of the index.
 #
@@ -16,9 +33,9 @@
 #    ryanjgrimes.com as their canonical, so opening them to crawlers while
 #    that domain is parked advertises an address that does not answer.
 #
-# 3. Submit https://ryanjgrimes.com/sitemap.xml in Search Console.
+# 5. Submit https://ryanjgrimes.com/sitemap.xml in Search Console.
 #
-# 4. Delete this comment block once 1-3 are done.
+# 6. Delete this comment block once 1-5 are done.
 
 User-agent: *
 

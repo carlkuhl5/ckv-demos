@@ -17,8 +17,10 @@
    rewrites because search crawlers read it before JS runs.
 
    The site's OWN address is a separate matter, and robots.txt holds the whole
-   checklist for it. Short version: every absolute self-reference is currently
-   the demo host, and launch is one find-and-replace of that one string.    */
+   checklist for it. Short version: every absolute self-reference already names
+   ryanjgrimes.com. The one deliberate exception is og:image, still on the demo
+   host because link unfurlers ignore noindex and the real domain does not
+   answer yet; robots.txt step 3 covers swapping it.                        */
 
 /* FORM_ENDPOINT — where the Videos page sign-up is POSTed.
 
