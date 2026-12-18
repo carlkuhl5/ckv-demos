@@ -386,12 +386,29 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{
 .grid{display:grid;gap:22px}
 .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 .g3{grid-template-columns:repeat(auto-fit,minmax(272px,1fr))}
-/* auto-fit collapses the tracks it cannot fill, so a grid holding one card
-   stretches it across the whole container. On a coach card that is doubly
-   bad: the photo frame is aspect-ratio 4/5, so a 984px card gives a 1227px
-   tall monogram. Cap a lone card at the width it would have had in a full
-   row and centre it. */
-.g3.is-single{grid-template-columns:minmax(0,340px);justify-content:center}
+/* The coach roster, however many are on it.
+   .g3 maxes its tracks at 1fr, which hands every spare pixel to whatever
+   cards exist: three gave the card the ~313px it was drawn for, two gave
+   481px, one gave the whole container. A coach card cannot absorb that,
+   because the photo frame is aspect-ratio 4/5 and so grows faster than the
+   card does -- the lone card reached 982x1227.
+
+   This is flex rather than grid on purpose. Capping the grid track at
+   340px was tried first and introduced a worse bug: auto-fit picks how
+   many tracks fit using the 272px minimum, then sizes them at the 340px
+   maximum, so just under 3*340+2*22 = 1064px of grid it decides on three
+   tracks, finds they do not fit, and drops to two. Three coaches wrapped
+   to 2+1 at a 1100px viewport, where before they sat in one row.
+
+   flex with the SAME 272px basis keeps that threshold identical -- three
+   cards share a row down to 3*272+2*22 = 860px of container, exactly as
+   before -- while max-width stops them past 340px instead of letting them
+   run to a third of whatever is going. Note the grow factor: flex wraps
+   before it shrinks, so a 340px basis wrapped at 1100px just as the grid
+   did. Growing from 272px up to the cap is what reproduces the old
+   behaviour and adds the ceiling. */
+.coach-grid{display:flex;flex-wrap:wrap;justify-content:center}
+.coach-grid .coach{flex:1 1 272px;max-width:340px}
 .card{
   background:var(--white);border:1px solid var(--line);border-radius:var(--r);
   padding:26px;box-shadow:var(--shadow);
