@@ -1,4 +1,4 @@
-/* Streamline Industries demo — plan availability.
+/* Streamline Industries — plan availability.
    One place to change what each plan costs and how many spots are open.
    Set `open` to 0 and the row flips to "Full" with a "Join the waitlist"
    button; set it above 0 and the row shows the count and "Book a call
@@ -6,8 +6,8 @@
    right with JavaScript off too — rerun build/build.py after editing
    this to keep the two in step.
 
-   Live later (not in this demo): waitlist entries are saved and emailed
-   to Ryan, and the list is emailed when a spot opens or a coach joins.
+   Not built yet: waitlist entries are not delivered anywhere. See
+   FORM_ENDPOINT in build/build.py.
 */
 window.STREAMLINE_PLANS = [
   {

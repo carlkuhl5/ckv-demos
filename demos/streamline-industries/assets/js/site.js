@@ -1,5 +1,5 @@
-/* Streamline Industries demo — nav, scroll tour, gallery lightbox,
-   testimonial hover-play, plan availability, waitlist and demo forms.
+/* Streamline Industries — nav, scroll tour, gallery lightbox,
+   testimonial hover-play, plan availability and forms.
    Nothing here sends or stores anything. */
 (function () {
   "use strict";
@@ -258,7 +258,7 @@
     openWaitlist(firstFull ? firstFull.id : "");
   }
 
-  /* --------------------------------------------- demo forms (no sending) */
+  /* ------------------------------------------------------------- forms */
   var rules = {
     name: function (v) { return v.trim().length > 1 || "Please enter your name."; },
     email: function (v) {
@@ -307,7 +307,7 @@
     return ok;
   }
 
-  $$("form[data-demo-form]").forEach(function (form) {
+  $$("form[data-form]").forEach(function (form) {
     var card = form.closest(".form-card") || form.closest(".waitlist");
 
     $$("input, textarea", form).forEach(function (input) {
@@ -320,7 +320,7 @@
     });
 
     form.addEventListener("submit", function (e) {
-      e.preventDefault();                                               // the demo sends nothing
+      e.preventDefault();                                               // posted by fetch below
       if (form.elements.website && form.elements.website.value) return; // honeypot
       var started = parseInt(form.getAttribute("data-t") || "0", 10);
       if (started && Date.now() - started < 2000) return;               // too fast to be human
@@ -344,8 +344,9 @@
         return;
       }
 
-      // live later: POST to a form endpoint here. One place, one change.
-      if (card) {
+      // The success panel, shown whether or not anything was really sent.
+      function showSent() {
+        if (!card) return;
         card.classList.add("sent");
         var body = $(".form-body", card);
         if (body) body.style.display = "none";
@@ -357,6 +358,54 @@
           thanks.scrollIntoView({ behavior: reduce.matches ? "auto" : "smooth", block: "center" });
         }
       }
+
+      // No endpoint configured: validate, show the panel, send nothing.
+      // See FORM_ENDPOINT in build/build.py.
+      var endpoint = form.getAttribute("data-endpoint");
+      if (!endpoint) { showSent(); return; }
+
+      // Errors need somewhere to go. Without this a failed send would show
+      // the thank-you panel anyway, and the visitor would walk away believing
+      // Ryan had their message.
+      var err = $(".form-error", form);
+      if (!err) {
+        err = document.createElement("p");
+        err.className = "form-error";
+        err.setAttribute("role", "alert");
+        form.appendChild(err);
+      }
+      err.textContent = "";
+      err.classList.remove("show");
+
+      var btn = $("[type=submit]", form);
+      var label = btn ? btn.textContent : "";
+      if (btn) { btn.disabled = true; btn.textContent = "Sending..."; }
+
+      var data = new URLSearchParams();
+      $$("input, textarea, select", form).forEach(function (el) {
+        if (!el.name || el.disabled) return;
+        if ((el.type === "checkbox" || el.type === "radio") && !el.checked) return;
+        data.append(el.name, el.value);
+      });
+
+      fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Accept": "application/json",
+          "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: data.toString()
+      }).then(function (res) {
+        // FormSubmit does not document its response body, so the status is
+        // the only thing here worth trusting.
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        showSent();
+      })["catch"](function () {
+        if (btn) { btn.disabled = false; btn.textContent = label; }
+        err.textContent =
+          "That did not send. Please try again, or email Ryan directly.";
+        err.classList.add("show");
+      });
     });
     form.setAttribute("data-t", String(Date.now()));
   });
