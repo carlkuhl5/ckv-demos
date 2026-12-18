@@ -785,3 +785,11 @@ li{margin:.3em 0}
 }
 .on-dark .ph-note{background:rgba(255,103,31,.16);color:#FFB184;border-color:rgba(255,103,31,.4)}
 .sec-pale .ph-note{background:rgba(255,103,31,.14);color:#8E2F08}
+
+/* ---------- Pre-launch: waiting on content ---------- */
+/* Two blocks carry the `hidden` attribute until the real content arrives:
+   the testimonial clips (index.html) and the footer social icons (all four
+   pages). .socials sets display:flex, which beats the browser's own
+   [hidden]{display:none}, so this rule is what actually hides them.
+   Delete this rule and the `hidden` attributes together - see the HTML. */
+[hidden]{display:none!important}
