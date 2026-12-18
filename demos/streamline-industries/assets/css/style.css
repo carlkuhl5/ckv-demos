@@ -408,6 +408,16 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{
    did. Growing from 272px up to the cap is what reproduces the old
    behaviour and adds the ceiling. */
 .coach-grid{display:flex;flex-wrap:wrap;justify-content:center}
+/* The invitation to apply, under the roster. Deliberately quieter than a
+   coach card: it is an aside to the people reading about coaches, not a
+   fourth card competing with them. */
+.apply-band{
+  max-width:720px;margin:clamp(28px,4vw,44px) auto 0;text-align:center;
+  padding:clamp(22px,3vw,32px);border:1px solid var(--line);
+  border-radius:var(--r-lg);background:var(--white);
+}
+.apply-band h3{margin-bottom:.4em}
+.apply-band p{color:var(--mute);font-size:.98rem;margin:0 0 1.1em}
 .coach-grid .coach{flex:1 1 272px;max-width:340px}
 .card{
   background:var(--white);border:1px solid var(--line);border-radius:var(--r);
@@ -522,11 +532,17 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{
    headshot, not left over from something deleted. Remove it only if the
    photo branch in coach_cards() goes too. display:contents keeps the <img>
    itself as the grid child, so the frame sizing still applies. */
-/* No headshot yet, so the frame holds two letters. At 4:5 that is a tall
-   empty block; this keeps the monogram a band across the top of the card,
-   which reads as a deliberate avatar rather than a missing picture. The
-   rule stops applying the moment a photo is set. */
-.coach-photo.is-mono{aspect-ratio:5/2}
+/* No headshot yet, so the frame holds two letters, and at 4:5 that is a
+   tall empty block.
+
+   Only shortened when the card is on its own. Beside the open-seat cards,
+   whose silhouettes are drawn for the full 4:5, a short frame on one card
+   and tall frames on the others makes the roster look broken -- so with
+   company the monogram keeps the shared proportion, and alone it becomes a
+   band across the top rather than a large empty panel. :only-child means
+   the stylesheet decides that, not the generator. Either way the rule
+   stops applying the moment a real photo is set. */
+.coach-grid .coach:only-child .coach-photo.is-mono{aspect-ratio:5/2}
 .coach-photo picture{display:contents}
 .coach-img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block}
 .coach-photo .ph{font-family:var(--d);font-size:3.2rem;letter-spacing:.06em;color:#8D6B9B}
