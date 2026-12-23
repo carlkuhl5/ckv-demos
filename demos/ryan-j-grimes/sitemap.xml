@@ -1,33 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- RyanJGrimes.com sitemap.
-
-     The addresses below are the real domain, which is where the site is
-     meant to answer - not where it answers today. Nothing here needs
-     editing at launch; it is already written for the launched site.
-
-     This file is not what keeps the site out of Google. The noindex tag
-     on each page is, and at a subpath of another domain this file is
-     unreachable to crawlers anyway. See robots.txt for the full
-     checklist, and submit this file only once step 1 of it is done. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://ryanjgrimes.com/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://ryanjgrimes.com/about.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <loc>https://ryanjgrimes.com/about</loc>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ryanjgrimes.com/book.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <loc>https://ryanjgrimes.com/book</loc>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ryanjgrimes.com/videos.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <loc>https://ryanjgrimes.com/videos</loc>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
 </urlset>

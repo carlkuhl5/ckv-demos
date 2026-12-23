@@ -1,4 +1,4 @@
-/* RyanJGrimes.com — demo build. CKV Media. */
+/* RyanJGrimes.com — CKV Media. */
 (function () {
   'use strict';
 
@@ -243,7 +243,8 @@
         email: form.querySelector('#f-email').value.trim(),
         phone: form.querySelector('#f-phone').value.trim(),
         source: window.location.href,
-        submittedAt: new Date().toISOString()
+        submittedAt: new Date().toISOString(),
+        company_url: (form.querySelector('.hp input') || {}).value || ''
       };
 
       fetch(endpoint, {
@@ -258,7 +259,7 @@
       }).catch(function () {
         clearTimeout(timer);
         if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = restore; }
-        setStatus("That didn't go through. Give it another try — or book a call and Ryan will send the link over himself.");
+        setStatus('That did not go through. Try again, or book a call and we will send the link.');
       });
     });
   }
