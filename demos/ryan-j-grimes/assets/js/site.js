@@ -56,6 +56,40 @@
     });
   });
 
+  /* ---------- Special Events tabs ---------- */
+  var eventTabs = Array.prototype.slice.call(document.querySelectorAll('[data-event-tab]'));
+  if (eventTabs.length) {
+    var activateEvent = function (tab) {
+      eventTabs.forEach(function (t) {
+        var selected = t === tab;
+        t.setAttribute('aria-selected', String(selected));
+        t.tabIndex = selected ? 0 : -1;
+        t.classList.toggle('is-active', selected);
+        var panel = document.getElementById(t.getAttribute('aria-controls'));
+        if (!panel) return;
+        panel.classList.toggle('is-active', selected);
+        panel.hidden = !selected;
+      });
+    };
+
+    activateEvent(eventTabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] || eventTabs[0]);
+
+    eventTabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { activateEvent(tab); });
+      tab.addEventListener('keydown', function (e) {
+        var next = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = eventTabs[(i + 1) % eventTabs.length];
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = eventTabs[(i - 1 + eventTabs.length) % eventTabs.length];
+        if (e.key === 'Home') next = eventTabs[0];
+        if (e.key === 'End') next = eventTabs[eventTabs.length - 1];
+        if (!next) return;
+        e.preventDefault();
+        activateEvent(next);
+        next.focus();
+      });
+    });
+  }
+
   /* ---------- Video testimonial cards ----------
      Desktop: load on scroll into view, play muted on hover.
      Touch:   tap to play / pause.
