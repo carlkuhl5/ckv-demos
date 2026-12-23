@@ -66,6 +66,65 @@ test("signup honeypot returns ok without calling Resend", async () => {
   }
 });
 
+test("signup rejects a POST with no Origin", async () => {
+  const response = await worker.fetch(
+    new Request("https://ryanjgrimes.com/api/signup", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: "Alex Contractor",
+        email: "alex@example.com",
+        phone: "4105550100",
+      }),
+    }),
+    assetsEnv({ RESEND_API_KEY: "re_test" })
+  );
+  assert.equal(response.status, 403);
+});
+
+test("rejected sign-ups do not consume the rate limit", async () => {
+  const env = assetsEnv({ RESEND_API_KEY: "re_test" });
+  for (let i = 0; i < 5; i += 1) {
+    const rejected = await worker.fetch(
+      new Request("https://ryanjgrimes.com/api/signup", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Origin: "https://ryanjgrimes.com",
+          "CF-Connecting-IP": "203.0.113.10",
+        },
+        body: JSON.stringify({ name: "Alex", email: "bad", phone: "4105550100" }),
+      }),
+      env
+    );
+    assert.equal(rejected.status, 400);
+  }
+
+  const original = globalThis.fetch;
+  globalThis.fetch = async () => new Response(JSON.stringify({ id: "email_123" }), { status: 200 });
+  try {
+    const accepted = await worker.fetch(
+      new Request("https://ryanjgrimes.com/api/signup", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Origin: "https://ryanjgrimes.com",
+          "CF-Connecting-IP": "203.0.113.10",
+        },
+        body: JSON.stringify({
+          name: "Alex Contractor",
+          email: "alex@example.com",
+          phone: "4105550100",
+        }),
+      }),
+      env
+    );
+    assert.equal(accepted.status, 200);
+  } finally {
+    globalThis.fetch = original;
+  }
+});
+
 test("signup sends visitor and notice emails through Resend", async () => {
   const original = globalThis.fetch;
   const calls = [];

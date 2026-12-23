@@ -67,18 +67,27 @@ function clientIp(request) {
   );
 }
 
+function recentHits(ip) {
+  const now = Date.now();
+  return (recent.get(ip) || []).filter((t) => now - t < WINDOW_MS);
+}
+
 function rateLimited(ip) {
   if (!ip) return false;
-  const now = Date.now();
-  const hits = (recent.get(ip) || []).filter((t) => now - t < WINDOW_MS);
-  hits.push(now);
+  return recentHits(ip).length >= LIMIT;
+}
+
+function recordHit(ip) {
+  if (!ip) return;
+  const hits = recentHits(ip);
+  hits.push(Date.now());
   recent.set(ip, hits);
   if (recent.size > 5000) {
+    const now = Date.now();
     for (const [key, times] of recent) {
       if (times.every((t) => now - t >= WINDOW_MS)) recent.delete(key);
     }
   }
-  return hits.length > LIMIT;
 }
 
 function logSignup(fields) {
@@ -123,15 +132,9 @@ async function handleSignup(request, env) {
     return json({ error: "Method not allowed" }, 405, origin);
   }
 
-  if (origin && !ALLOWED_ORIGINS.has(origin)) {
+  if (!origin || !ALLOWED_ORIGINS.has(origin)) {
     logSignup({ status: 403, outcome: "origin" });
     return json({ error: "Origin not allowed" }, 403, origin);
-  }
-
-  const ip = clientIp(request);
-  if (rateLimited(ip)) {
-    logSignup({ status: 429, outcome: "rate limited" });
-    return json({ error: "That is a few sign-ups in a row. Give it a few minutes and try again." }, 429, origin);
   }
 
   let body;
@@ -151,6 +154,13 @@ async function handleSignup(request, env) {
     logSignup({ status: 400, outcome: "rejected", reason: read.error });
     return json({ error: read.error }, 400, origin);
   }
+
+  const ip = clientIp(request);
+  if (rateLimited(ip)) {
+    logSignup({ status: 429, outcome: "rate limited" });
+    return json({ error: "That is a few sign-ups in a row. Give it a few minutes and try again." }, 429, origin);
+  }
+  recordHit(ip);
 
   if (!env.RESEND_API_KEY) {
     logSignup({ status: 503, outcome: "missing key" });
